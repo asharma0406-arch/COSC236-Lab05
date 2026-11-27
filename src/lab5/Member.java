@@ -11,7 +11,7 @@ public class Member {
     private ArrayList<Book> borrowedBooks; // Book class dependency
     private BorrowingService borrowingService; // Singleton service
 
- // Original constructor for existing tests
+    // Original constructor for existing tests
     public Member(String name) {
         this(name, BorrowingService.getInstance());
     }
@@ -77,13 +77,10 @@ public class Member {
 
     public void returnAllBooks() {
         // changed PaperBook to Book
-        Iterator<Book> bookIterator = borrowedBooks.iterator();
+        ArrayList<Book> books = new ArrayList<>(borrowedBooks);
 
-        while (bookIterator.hasNext()) {
-            Book book = bookIterator.next(); // changed PaperBook to Book
-            book.setIsAvailable(true);
+        for (Book book : books) {
+            returnBook(book);
         }
-
-        borrowedBooks.clear(); // clear array of borrowed books
     }
 }

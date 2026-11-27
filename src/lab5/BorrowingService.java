@@ -3,16 +3,15 @@ package lab5;
 
 public class BorrowingService implements BorrowingServiceAPI {
 
+    // Part 7: Singleton implementation
     private static final BorrowingService instance =
             new BorrowingService();
 
-    private int borrowingLimit;
+    private static final int BORROWING_LIMIT = 3;
 
     private BorrowingService() {
-        borrowingLimit = 3;
     }
 
-    // Part 7: Singleton implementation
     public static BorrowingService getInstance() {
         return instance;
     }
@@ -32,7 +31,7 @@ public class BorrowingService implements BorrowingServiceAPI {
             return new BorrowingBookResult(false,
                     "Book is unavailable.");
 
-        if (member.borrowedBooksCount() >= borrowingLimit)
+        if (member.borrowedBooksCount() >= BORROWING_LIMIT)
             return new BorrowingBookResult(false,
                     "Borrowing limit of 3 reached.");
 
