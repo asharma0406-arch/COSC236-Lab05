@@ -30,18 +30,24 @@ public class Member {
 	
 	// changed PaperBook to Book
 	public void borrowBook(Book book) {
-		if (book != null && book.getIsAvailable() == true) {
-			borrowedBooks.add(book);
-			book.setIsAvailable(false);
-		}
+		BorrowingServiceAPI borrowingService = new BorrowingService();
+
+		BorrowingBookResult borrowingResult =
+				borrowingService.borrowBook(this, book);
+
+		System.out.println("Success: " + borrowingResult.isSuccess()
+				+ ": " + borrowingResult.getMessage());
 	}
 	
 	// changed PaperBook to Book
 	public void returnBook(Book book) {
-		if (book != null) {
-			borrowedBooks.remove(book);
-			book.setIsAvailable(true);
-		}
+		BorrowingServiceAPI borrowingService = new BorrowingService();
+
+		BorrowingBookResult borrowingResult =
+				borrowingService.returnBook(this, book);
+
+		System.out.println("Success: " + borrowingResult.isSuccess()
+				+ ": " + borrowingResult.getMessage());
 	}
 	public void listBorrowedBooks() {
 		// changed PaperBook to Book
@@ -53,11 +59,10 @@ public class Member {
 	}
 	public void returnAllBooks() {
 		// changed PaperBook to Book
-		Iterator<Book> bookIterator = borrowedBooks.iterator();
-	    while(bookIterator.hasNext()) {
-		   	 Book book = bookIterator.next(); // changed PaperBook to Book
-		   	 book.setIsAvailable(true);
-	    }
-	    borrowedBooks.clear(); // clear array of borrowed books
+		ArrayList<Book> books = new ArrayList<>(borrowedBooks);
+
+		for (Book book : books) {
+			returnBook(book);
+		}
 	}
 }
