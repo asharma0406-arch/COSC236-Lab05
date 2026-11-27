@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import lab5.PaperBook;
 import lab5.Library;
 import lab5.Member;
+import lab5.Book;
 
 
 class TestFindClassString {
@@ -22,8 +23,8 @@ private Library library;
 	
 	Member member1 = new Member("Dude");
 	Member member2 = new Member("Gal");
-	PaperBook book1 = new PaperBook("Dune");
-	PaperBook book2 = new PaperBook("1984");
+	Book book1 = new PaperBook("Dune");
+	Book book2 = new PaperBook("1984");
 
 	@Test
 	void FindMember() {
@@ -46,7 +47,7 @@ private Library library;
 	void FindBook() {
 		library.addBook(book1);
 		library.addBook(book2);
-		PaperBook book = library.findBookByTitle(book1.getTitle());
+		Book book = library.findBookByTitle(book1.getTitle());
 		assert(book == book1);
 		assert(library.booksCount() == 2);
 		library.removeBook(book2);
